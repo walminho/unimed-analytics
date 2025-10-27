@@ -1,0 +1,438 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": 11,
+  "links": [],
+  "panels": [
+    {
+      "datasource": {
+        "type": "postgres",
+        "uid": "bf2bgg5nyig3kf"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "vidas_total"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "green",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "12.2.1",
+      "targets": [
+        {
+          "format": "table",
+          "rawSql": "SELECT SUM(vidas) AS vidas_total\nFROM v_benef_trimestral\nWHERE ano = ${ano:raw} AND trimestre = ${trimestre:raw};",
+          "refId": "A"
+        }
+      ],
+      "title": "Total de Vidas — ${ano} T${trimestre}",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "postgres",
+        "uid": "bf2bgg5nyig3kf"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "fillOpacity": 80,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineWidth": 1,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 18,
+        "x": 6,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "barRadius": 0,
+        "barWidth": 0.97,
+        "fullHighlight": false,
+        "groupWidth": 0.7,
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "orientation": "horizontal",
+        "showValue": "auto",
+        "stacking": "none",
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        },
+        "xTickLabelRotation": 0,
+        "xTickLabelSpacing": 0
+      },
+      "pluginVersion": "12.2.1",
+      "targets": [
+        {
+          "format": "table",
+          "rawSql": "SELECT r.regiao, SUM(b.vidas) AS total_vidas\nFROM v_benef_trimestral b\nJOIN dim_operadora o ON o.reg_ans = b.reg_ans\nJOIN dim_regiao r ON r.uf = o.uf\nWHERE b.ano = ${ano:raw} AND b.trimestre = ${trimestre:raw}\nGROUP BY r.regiao\nORDER BY total_vidas DESC;",
+          "refId": "A"
+        }
+      ],
+      "title": "Vidas por Região — ${ano} T${trimestre}",
+      "type": "barchart"
+    },
+    {
+      "datasource": {
+        "type": "postgres",
+        "uid": "bf2bgg5nyig3kf"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "fillOpacity": 80,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineWidth": 1,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "id": 3,
+      "options": {
+        "barRadius": 0,
+        "barWidth": 0.97,
+        "fullHighlight": false,
+        "groupWidth": 0.7,
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "orientation": "vertical",
+        "showValue": "auto",
+        "stacking": "none",
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        },
+        "xField": "categoria",
+        "xTickLabelRotation": 0,
+        "xTickLabelSpacing": 0
+      },
+      "pluginVersion": "12.2.1",
+      "targets": [
+        {
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH alvo AS (\n  SELECT o.reg_ans, r.regiao, o.nome_fantasia\n  FROM dim_operadora o\n  JOIN dim_regiao r ON r.uf = o.uf\n  -- usa a variável (entre aspas automaticamente) e tolera acentos/caixa\n  WHERE unaccent(upper(o.nome_fantasia)) = unaccent(upper(${operadora:sqlstring}))\n  LIMIT 1\n),\npor_op AS (\n  SELECT o.reg_ans, r.regiao, SUM(b.vidas) AS vidas\n  FROM v_benef_trimestral b\n  JOIN dim_operadora o ON o.reg_ans = b.reg_ans\n  JOIN dim_regiao r ON r.uf = o.uf\n  WHERE b.ano = ${ano:raw} AND b.trimestre = ${trimestre:raw}\n  GROUP BY o.reg_ans, r.regiao\n)\nSELECT 'Operadora' AS categoria, COALESCE(p.vidas,0) AS valor\nFROM por_op p JOIN alvo a USING (reg_ans)\nUNION ALL\nSELECT 'Média Região' AS categoria,\n       COALESCE((\n         SELECT AVG(p2.vidas)\n         FROM por_op p2 JOIN alvo a ON p2.regiao = a.regiao\n       ),0) AS valor;\n",
+          "refId": "A",
+          "sql": {
+            "columns": [
+              {
+                "parameters": [],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "limit": 50
+          }
+        }
+      ],
+      "title": "Comparativo — ${operadora} x Média da Região ( ${ano} T${trimestre} )",
+      "type": "barchart"
+    },
+    {
+      "datasource": {
+        "type": "postgres",
+        "uid": "bf2bgg5nyig3kf"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "footer": {
+              "reducers": []
+            },
+            "inspect": false
+          },
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 8
+      },
+      "id": 4,
+      "options": {
+        "cellHeight": "sm",
+        "showHeader": true
+      },
+      "pluginVersion": "12.2.1",
+      "targets": [
+        {
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH por_op AS (\n  SELECT r.regiao, b.reg_ans, SUM(b.vidas) AS vidas_total\n  FROM v_benef_trimestral b\n  JOIN dim_operadora o ON o.reg_ans = b.reg_ans\n  JOIN dim_regiao r ON r.uf = o.uf\n  WHERE b.ano = ${ano:raw} AND b.trimestre = ${trimestre:raw}\n  GROUP BY r.regiao, b.reg_ans\n),\npor_reg AS (\n  SELECT regiao, SUM(vidas_total) AS total_regiao\n  FROM por_op\n  GROUP BY regiao\n),\nmedia_reg AS (\n  SELECT regiao, AVG(vidas_total) AS media_regiao\n  FROM por_op\n  GROUP BY regiao\n)\nSELECT pr.regiao, pr.total_regiao AS vidas_total, mr.media_regiao\nFROM por_reg pr\nJOIN media_reg mr USING (regiao)\nORDER BY pr.total_regiao DESC;",
+          "refId": "A",
+          "sql": {
+            "columns": [
+              {
+                "parameters": [],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "limit": 50
+          }
+        }
+      ],
+      "title": "Resumo por Região — Total x Média por Operadora ( ${ano} T${trimestre} )",
+      "type": "table"
+    }
+  ],
+  "preload": false,
+  "refresh": "1m",
+  "schemaVersion": 42,
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "current": {
+          "text": "2025",
+          "value": "2025"
+        },
+        "hide": 2,
+        "label": "Ano",
+        "name": "ano",
+        "query": "2025",
+        "skipUrlSync": true,
+        "type": "constant"
+      },
+      {
+        "current": {
+          "text": "2",
+          "value": "2"
+        },
+        "hide": 2,
+        "label": "Trimestre",
+        "name": "trimestre",
+        "query": "2",
+        "skipUrlSync": true,
+        "type": "constant"
+      },
+      {
+        "current": {
+          "text": "******",
+          "value": "******"
+        },
+        "datasource": {
+          "type": "postgres",
+          "uid": "bf2bgg5nyig3kf"
+        },
+        "definition": "SELECT DISTINCT nome_fantasia FROM dim_operadora ORDER BY 1;",
+        "includeAll": false,
+        "label": "Operadora",
+        "name": "operadora",
+        "options": [],
+        "query": "SELECT DISTINCT nome_fantasia FROM dim_operadora ORDER BY 1;",
+        "refresh": 1,
+        "type": "query"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "Painel 4 — Benchmarking",
+  "uid": "e430b85a-a18d-4fda-87a9-de8b646fb226",
+  "version": 12
+}
